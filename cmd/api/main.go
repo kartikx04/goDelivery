@@ -19,17 +19,30 @@ import (
 	restro "Go_Food_Delivery/pkg/service/restaurant"
 	"Go_Food_Delivery/pkg/service/review"
 	usr "Go_Food_Delivery/pkg/service/user"
+	"log"
+	"os"
+	"path/filepath"
+
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
 	"github.com/gorilla/websocket"
 	"github.com/joho/godotenv"
-	"log"
-	"os"
 )
 
 func main() {
+	// Get the current working directory
+	pwd, err := os.Getwd()
+	if err != nil {
+		log.Fatalf("Error getting current working directory: %v", err)
+	}
+
+	// Construct the path to the .env file in the root directory
+	// Assuming main.go is in a subfolder like /cmd,
+	// "../.env" moves up one directory to the root
+	envFilePath := filepath.Join(pwd, ".env")
+
 	// load .env file
-	err := godotenv.Load()
+	err = godotenv.Load(envFilePath)
 	if err != nil {
 		log.Fatal("Error loading .env file")
 	}
@@ -43,6 +56,9 @@ func main() {
 
 	// Connect NATS
 	natServer, err := nats.NewNATS("nats://127.0.0.1:4222")
+	if err != nil {
+		log.Fatal("Error loading nat server")
+	}
 
 	// WebSocket Clients
 	wsClients := make(map[string]*websocket.Conn)

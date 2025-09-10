@@ -78,3 +78,17 @@ We have covered the APIs, which you can directly test out from the IDE.
 Once you’re ready, clone this repo in [GoLand,](https://www.jetbrains.com/go/) and you're good to go.
 
 ![go_run_config](./misc/images/go_run_config.png)
+
+
+
+
+
+
+
+
+ docker run --name food-delivery \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=123 \
+  -e POSTGRES_DB=food_delivery \
+  -p 5432:5432 \
+  -d postgres
